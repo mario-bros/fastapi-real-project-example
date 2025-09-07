@@ -1,0 +1,30 @@
+[{
+    "user": {
+        "age": 43,
+        "gender": "F",
+        "weight": 72,
+        "height": 152,
+        "family_history": true,
+        "high_cholesterol": true
+    }
+},
+{
+    "user": {
+        "age": 43,
+        "gender": "F",
+        "weight": 72,
+        "height": 152,
+        "family_history": true,
+        "high_cholesterol": true
+    }
+},
+{
+    "user": {
+        "age": 43,
+        "gender": "F",
+        "weight": 72,
+        "height": 152,
+        "family_history": true,
+        "high_cholesterol": true
+    }
+}]

@@ -1,0 +1,14 @@
+{
+    // "python.defaultInterpreterPath": "/Users/mariofredrick/.local/share/virtualenvs/bgm-revamp-zigZN3zJ/bin/python",
+    "python.defaultInterpreterPath": "/Users/mariofredrick/APPS/bgm-revamp/.venv/bin/python",
+    "python.terminal.activateEnvironment": false,
+    "files.exclude": {
+        "**/.git": true,
+        "**/.svn": true,
+        "**/.hg": true,
+        "**/CVS": true,
+        "**/.DS_Store": true,
+        "**/*.pyc": true,
+        "**/__pycache__": true
+    }
+}

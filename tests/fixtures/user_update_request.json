@@ -1,0 +1,10 @@
+{
+    "user": {
+        "age": 27,
+        "gender": "M",
+        "weight": 55,
+        "height": 152,
+        "family_history": true,
+        "high_cholesterol": true
+    }
+}

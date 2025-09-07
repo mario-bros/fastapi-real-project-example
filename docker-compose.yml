@@ -1,0 +1,18 @@
+version: '3.9'
+
+services:
+  api:
+    build:
+      context: .
+      dockerfile: docker/api/Dockerfile
+      args:
+        progress: plain
+    container_name: api
+    hostname: api
+    ports:
+      - '5006:8000'
+    tty: true
+    volumes:
+      - $PWD:/home
+    environment:
+      - ENVIRONMENT=dev

@@ -1,0 +1,13 @@
+version: "3.8"
+services:
+  client-simulation:
+    image: insights-service
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5010:5010"
+    volumes:
+      - $PWD:/insighs/external_client/app
+    env_file:
+      - ./.env

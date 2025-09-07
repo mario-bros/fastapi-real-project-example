@@ -1,0 +1,116 @@
+image: python:3.9
+
+definitions:
+  steps:
+    - step: &run-test
+        name: Run test
+        script:
+          - curl -sSL https://install.python-poetry.org | python3 -
+          - export PATH="$HOME/.local/bin:$PATH"
+          - poetry install --with test
+          - poetry run pytest tests/ --user_profile='normal'
+          - poetry run pytest tests/ --user_profile='abnormal'
+          - poetry run pytest tests/ --user_profile='none'
+
+pipelines:
+  branches:
+    development:
+      # - step: *run-test
+      - step:
+          name: run pre commit in file .pre-commit-config.yaml (run below script in local to fix manually, use pip or pip3 or run black .)
+          script:
+            - pip install pre-commit
+            - pre-commit install
+            - pre-commit run --all-files
+      - step:
+          name: upload and deploy to dev instance
+          deployment: DEVELOPMENT
+          script:
+            - apt-get update
+            - apt-get install -y zip
+            - zip -r bgm-revamp-service-dev.zip * .[^.]* -x '.git/*' -x '.gitignore'
+            - pipe: atlassian/aws-code-deploy:0.2.5
+              variables:
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                COMMAND: "upload"
+                APPLICATION_NAME: $APPLICATION_NAME
+                ZIP_FILE: "bgm-revamp-service-dev.zip"
+                S3_BUCKET: $S3_BUCKET
+                VERSION_LABEL: "bgm-revamp-service-dev-1.0.0"
+            - pipe: atlassian/aws-code-deploy:0.2.5
+              variables:
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                COMMAND: "deploy"
+                APPLICATION_NAME: $APPLICATION_NAME
+                DEPLOYMENT_GROUP: $DEPLOYMENT_GROUP
+                WAIT: "true"
+                S3_BUCKET: $S3_BUCKET
+                VERSION_LABEL: "bgm-revamp-service-dev-1.0.0"
+                IGNORE_APPLICATION_STOP_FAILURES: "true"
+                FILE_EXISTS_BEHAVIOR: "OVERWRITE"
+      - step:
+          name: upload and deploy to uat instance
+          deployment: UAT
+          trigger: manual
+          script:
+            - apt-get update
+            - apt-get install -y zip
+            - zip -r bgm-revamp-service-uat.zip * .[^.]* -x '.git/*' -x '.gitignore'
+            - pipe: atlassian/aws-code-deploy:0.2.5
+              variables:
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                COMMAND: "upload"
+                APPLICATION_NAME: $APPLICATION_NAME
+                ZIP_FILE: "bgm-revamp-service-uat.zip"
+                S3_BUCKET: $S3_BUCKET
+                VERSION_LABEL: "bgm-revamp-service-uat-1.0.0"
+            - pipe: atlassian/aws-code-deploy:0.2.5
+              variables:
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                COMMAND: "deploy"
+                APPLICATION_NAME: $APPLICATION_NAME
+                DEPLOYMENT_GROUP: $DEPLOYMENT_GROUP
+                WAIT: "true"
+                S3_BUCKET: $S3_BUCKET
+                VERSION_LABEL: "bgm-revamp-service-uat-1.0.0"
+                IGNORE_APPLICATION_STOP_FAILURES: "true"
+                FILE_EXISTS_BEHAVIOR: "OVERWRITE"
+      - step:
+          name: upload and deploy to staging instance
+          deployment: STAGING
+          trigger: manual
+          script:
+            - apt-get update
+            - apt-get install -y zip
+            - zip -r bgm-revamp-service-staging.zip * .[^.]* -x '.git/*' -x '.gitignore'
+            - pipe: atlassian/aws-code-deploy:0.2.5
+              variables:
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                COMMAND: "upload"
+                APPLICATION_NAME: $APPLICATION_NAME
+                ZIP_FILE: "bgm-revamp-service-staging.zip"
+                S3_BUCKET: $S3_BUCKET
+                VERSION_LABEL: "bgm-revamp-service-staging-1.0.0"
+            - pipe: atlassian/aws-code-deploy:0.2.5
+              variables:
+                AWS_DEFAULT_REGION: $AWS_DEFAULT_REGION
+                AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+                AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+                COMMAND: "deploy"
+                APPLICATION_NAME: $APPLICATION_NAME
+                DEPLOYMENT_GROUP: $DEPLOYMENT_GROUP
+                WAIT: "true"
+                S3_BUCKET: $S3_BUCKET
+                VERSION_LABEL: "bgm-revamp-service-staging-1.0.0"
+                IGNORE_APPLICATION_STOP_FAILURES: "true"
+                FILE_EXISTS_BEHAVIOR: "OVERWRITE"

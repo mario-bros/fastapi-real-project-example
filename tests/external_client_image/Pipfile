@@ -1,0 +1,16 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+flask = "*"
+webargs = "*"
+python-dotenv = "*"
+flask-jwt-extended = "*"
+gunicorn = "*"
+flask-sqlalchemy = "==3.0.2"
+requests = "*"
+
+[requires]
+python_version = "3.8"

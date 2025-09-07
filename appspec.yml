@@ -1,0 +1,15 @@
+version: 0.0
+os: linux
+files:
+  - source: /
+    # destination path must be the same as your pm2 path in ecosystem.config.js
+    destination: /home/ubuntu/insights/bgm-revamp/bgm-revamp-service
+hooks:
+  # AfterInstall:
+  #   - location: scripts/application_start.sh
+  #     timeout: 300
+  #     runas: ubuntu
+  # ApplicationStart:
+  #   - location: scripts/run_unittest.sh
+  #     timeout: 300
+  #     runas: ubuntu
